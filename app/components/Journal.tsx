@@ -61,10 +61,10 @@ export default function Journal() {
   return (
     <section
       id="journal"
-      className="section theme-dark py-24 md:py-32 relative"
+      className="section theme-dark py-20 md:py-32 relative"
       data-parallax="0.05"
     >
-      <div className="container flex flex-col gap-16">
+      <div className="container flex flex-col gap-12 md:gap-16">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div className="flex items-center gap-4 para-m opacity-70">
             <span className="font-serif-italic">The Journal</span>

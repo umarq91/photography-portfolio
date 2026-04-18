@@ -20,8 +20,8 @@ export default function Philosophy() {
   ];
 
   return (
-    <section className="section theme-light py-28 md:py-40">
-      <div className="container flex flex-col items-center gap-20 md:gap-32">
+    <section className="section theme-light py-20 md:py-40">
+      <div className="container flex flex-col items-center gap-16 md:gap-32">
         {lines.map((line, i) => (
           <div key={i} className="relative reveal">
             <span
@@ -44,7 +44,9 @@ export default function Philosophy() {
                 />
               </>
             )}
-            <h2 className="heading-xl text-center max-w-[20ch]">{line}</h2>
+            <h2 className="heading-xl text-center max-w-[16ch] md:max-w-[20ch] px-4 md:px-0">
+              {line}
+            </h2>
           </div>
         ))}
       </div>

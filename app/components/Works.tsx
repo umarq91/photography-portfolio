@@ -47,8 +47,8 @@ const works: Work[] = [
 
 export default function Works() {
   return (
-    <section id="works" className="section theme-light py-24 md:py-32">
-      <div className="container flex flex-col gap-16">
+    <section id="works" className="section theme-light py-20 md:py-32">
+      <div className="container flex flex-col gap-12 md:gap-16">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div className="flex items-center gap-4 para-m opacity-70">
             <span className="font-serif-italic opacity-80">The work</span>

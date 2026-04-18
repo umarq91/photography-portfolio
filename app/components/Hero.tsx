@@ -65,7 +65,7 @@ export default function Hero() {
         }}
       >
         <div
-          className="hero-portrait absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[56%] w-[55vw] h-[70vh] rounded-[1rem]"
+          className="hero-portrait absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[56%] w-[80vw] h-[58vh] md:w-[55vw] md:h-[70vh] rounded-[1rem]"
           style={{
             background:
               "url(https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80) center/cover",
@@ -74,7 +74,7 @@ export default function Hero() {
           }}
         />
         <div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[56%] w-[55vw] h-[70vh] rounded-[1rem] mix-blend-overlay"
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[56%] w-[80vw] h-[58vh] md:w-[55vw] md:h-[70vh] rounded-[1rem] mix-blend-overlay"
           style={{
             background:
               "radial-gradient(ellipse at 50% 40%, rgba(181,68,84,0.65), transparent 55%)",
@@ -82,9 +82,9 @@ export default function Hero() {
         />
       </div>
 
-      <div className="relative container flex flex-col flex-1 pt-28 md:pt-32 pb-10">
-        {/* Quick nav row */}
-        <div className="hero-quicknav grid grid-cols-2 md:grid-cols-[1fr_1fr_1fr_auto_auto] gap-6 md:gap-10">
+      <div className="relative container flex flex-col flex-1 pt-20 md:pt-32 pb-8 md:pb-10">
+        {/* Quick nav row (desktop only) */}
+        <div className="hero-quicknav hidden md:grid md:grid-cols-[1fr_1fr_1fr_auto_auto] gap-6 md:gap-10">
           <div className="hidden md:flex items-start gap-3 opacity-90">
             <HeroColumn
               icon={<span className="triangle" />}
@@ -121,8 +121,8 @@ export default function Hero() {
         </div>
 
         {/* Mobile: simple top row */}
-        <div className="flex md:hidden items-center justify-between reveal">
-          <p className="para-xs opacity-70 max-w-[14ch]">
+        <div className="flex md:hidden items-start justify-between gap-4">
+          <p className="para-xs opacity-70 max-w-[16ch] leading-relaxed">
             Wedding · Portrait · Cinematic Photographer
           </p>
           <Clock />
@@ -141,13 +141,13 @@ export default function Hero() {
             </h1>
           </HeadingFrame>
 
-          <p className="hero-sub font-serif-italic opacity-80 mt-8 text-center text-lg md:text-2xl">
+          <p className="hero-sub font-serif-italic opacity-80 mt-6 md:mt-8 text-center text-base md:text-2xl">
             2018 — Forever
           </p>
         </div>
 
         {/* Bottom row */}
-        <div className="hero-bottom mt-auto pt-10 md:pt-16 flex items-end justify-between">
+        <div className="hero-bottom mt-auto pt-8 md:pt-16 flex items-end justify-between gap-4">
           <a href="#contact" className="dotted-btn">
             <span className="dot-c2" />
             <span className="dot-c3" />

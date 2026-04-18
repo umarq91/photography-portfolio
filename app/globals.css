@@ -66,6 +66,7 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   scroll-behavior: smooth;
   overscroll-behavior-y: none;
+  overflow-x: clip;
 }
 
 body {
@@ -148,16 +149,16 @@ button {
 }
 
 .heading-display {
-  font-size: clamp(2.5rem, 6vw, 6.25rem);
+  font-size: clamp(2.5rem, 10vw, 6.25rem);
   letter-spacing: -0.055em;
   line-height: 0.96;
   font-weight: 500;
 }
 
 .heading-xl {
-  font-size: clamp(2rem, 4.8vw, 5rem);
+  font-size: clamp(1.5rem, 5.2vw, 5rem);
   letter-spacing: -0.055em;
-  line-height: 0.98;
+  line-height: 1;
   font-weight: 500;
 }
 
@@ -228,10 +229,17 @@ button {
   height: 0.45em;
   background: currentColor;
 }
-.rect-tl { top: 0; left: -2em; }
-.rect-tr { top: 0; right: -2em; }
-.rect-bl { bottom: 0; left: -2em; }
-.rect-br { bottom: 0; right: -2em; }
+.rect-tl { top: 0; left: -0.9em; }
+.rect-tr { top: 0; right: -0.9em; }
+.rect-bl { bottom: 0; left: -0.9em; }
+.rect-br { bottom: 0; right: -0.9em; }
+
+@media (min-width: 768px) {
+  .rect-tl { left: -2em; }
+  .rect-tr { right: -2em; }
+  .rect-bl { left: -2em; }
+  .rect-br { right: -2em; }
+}
 
 .hairline {
   background: currentColor;
@@ -444,6 +452,7 @@ button {
 .section {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 
 .eyebrow {

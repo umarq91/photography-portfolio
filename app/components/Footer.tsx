@@ -13,13 +13,15 @@ export default function Footer() {
   const wordmarkRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.innerWidth < 768) return; // mobile: skip x-translate
     if (!wordmarkRef.current) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         wordmarkRef.current!,
-        { xPercent: 8, scale: 0.94 },
+        { xPercent: 6, scale: 0.94 },
         {
-          xPercent: -8,
+          xPercent: -6,
           scale: 1,
           ease: "none",
           scrollTrigger: {
@@ -37,7 +39,7 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="section theme-dark grain relative pt-24 md:pt-32 pb-10 overflow-hidden"
+      className="section theme-dark grain relative pt-20 md:pt-32 pb-10 overflow-hidden"
       data-parallax="0.04"
     >
       <div
@@ -48,7 +50,7 @@ export default function Footer() {
         }}
       />
 
-      <div className="relative container flex flex-col gap-24 md:gap-32">
+      <div className="relative container flex flex-col gap-16 md:gap-32">
         {/* Top — contact invite */}
         <div className="grid md:grid-cols-[1fr_1fr] gap-12 md:gap-16 items-start">
           <div className="flex flex-col gap-8 reveal">
@@ -96,7 +98,7 @@ export default function Footer() {
             <h3
               className="font-display text-center leading-[0.82] tracking-[-0.04em]"
               style={{
-                fontSize: "clamp(4rem, 22vw, 20rem)",
+                fontSize: "clamp(2.75rem, 16vw, 18rem)",
                 fontWeight: 500,
               }}
             >
