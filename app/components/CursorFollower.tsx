@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 
 export default function CursorFollower() {
@@ -8,19 +8,26 @@ export default function CursorFollower() {
   const cardRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const labelRef = useRef<HTMLDivElement>(null);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
+    const isTouch =
+      "ontouchstart" in window ||
+      navigator.maxTouchPoints > 0 ||
+      /mobile|android|iphone|ipad/i.test(navigator.userAgent) ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.innerWidth < 768;
+    if (isTouch) return;
+    setEnabled(true);
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
     const wrap = wrapRef.current;
     const card = cardRef.current;
     const img = imgRef.current;
     const label = labelRef.current;
     if (!wrap || !card || !img || !label) return;
-
-    const isTouch =
-      "ontouchstart" in window ||
-      navigator.maxTouchPoints > 0 ||
-      /mobile|android|iphone|ipad/i.test(navigator.userAgent);
-    if (isTouch) return;
 
     gsap.set(wrap, { xPercent: -50, yPercent: -50 });
     gsap.set(card, { autoAlpha: 0, scale: 0.7, rotate: -4 });
@@ -92,7 +99,9 @@ export default function CursorFollower() {
         t.removeEventListener("mouseleave", onLeave);
       });
     };
-  }, []);
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <div

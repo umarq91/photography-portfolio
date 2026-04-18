@@ -15,26 +15,24 @@ export default function Dock() {
 
   return (
     <div
-      className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] transition-all duration-500"
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: `translate(-50%, ${visible ? "0" : "16px"})`,
-        pointerEvents: visible ? "auto" : "none",
-      }}
+      className="fixed bottom-5 left-0 right-0 z-[90] flex justify-center pointer-events-none transition-opacity duration-500"
+      style={{ opacity: visible ? 1 : 0 }}
     >
       <div
-        className="flex items-center gap-2 px-2 py-2"
+        className="flex items-center gap-2 p-2 transition-transform duration-500"
         style={{
           background: "var(--bg-wine)",
           color: "var(--text-light)",
           borderRadius: "999px",
           border: "1px solid rgba(244,239,231,0.18)",
           boxShadow: "0 20px 60px rgba(10,8,7,0.35)",
+          transform: `translateY(${visible ? "0" : "16px"})`,
+          pointerEvents: visible ? "auto" : "none",
         }}
       >
         <a
           href="#hero"
-          className="flex items-center justify-center"
+          className="flex items-center justify-center shrink-0"
           aria-label="Home"
           style={{
             width: "40px",
@@ -43,49 +41,51 @@ export default function Dock() {
             background: "rgba(244,239,231,0.1)",
           }}
         >
-          <svg width="22" height="22" viewBox="0 0 40 40" fill="none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
             <path
-              d="M10 29L20 10L30 29M14.2 22H25.8"
+              d="M4 20L12 4L20 20M7.2 14H16.8"
               stroke="currentColor"
               strokeWidth="1.5"
-              strokeLinecap="square"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </svg>
         </a>
 
         <span
-          className="hidden sm:block mx-1 h-4 w-[1px]"
+          className="hidden sm:block mx-1 h-4 w-[1px] shrink-0"
           style={{ background: "rgba(244,239,231,0.2)" }}
         />
 
         <a
           href="#works"
-          className="hidden sm:inline-flex items-center gap-2 px-4 h-10 para-xs uppercase tracking-[0.18em]"
+          className="hidden sm:inline-flex items-center gap-2 px-4 h-10 para-xs uppercase tracking-[0.18em] leading-none"
           style={{ borderRadius: "999px" }}
         >
-          <span className="triangle" />
-          <span>Directory</span>
+          <span className="dock-triangle" aria-hidden />
+          <span className="leading-none">Directory</span>
         </a>
 
         <a
           href="#contact"
-          className="inline-flex items-center gap-2 px-4 h-10 para-xs uppercase tracking-[0.18em]"
+          className="inline-flex items-center gap-2 px-4 h-10 para-xs uppercase tracking-[0.18em] leading-none"
           style={{
             background: "rgba(244,239,231,0.12)",
             borderRadius: "999px",
           }}
         >
           <span
-            className="rect"
-            style={{ borderRadius: "50%", background: "currentColor" }}
+            className="dock-dot"
+            style={{ background: "currentColor" }}
+            aria-hidden
           />
-          <span>Commission</span>
+          <span className="leading-none">Commission</span>
         </a>
 
         <button
           onClick={() => setSoundOn((s) => !s)}
           aria-label={soundOn ? "Mute" : "Unmute"}
-          className="flex items-center justify-center"
+          className="flex items-center justify-center shrink-0"
           style={{
             width: "40px",
             height: "40px",
